@@ -1,0 +1,39 @@
+{
+  "game": {
+    "choices": [
+      "low",
+      "middle",
+      "high"
+    ],
+    "name": "Sound guessing game",
+    "tones_hz": {
+      "high": 700,
+      "low": 150,
+      "middle": 350
+    }
+  },
+  "gemini": {
+    "api_key": "",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash",
+    "pro_model": "gemini-3-pro"
+  },
+  "high_contrast": true,
+  "large_text": true,
+  "note": "Example settings only. No real personal data. Edit these values to suit the person using it.",
+  "price_usd": 49,
+  "product": "Garland Blind Gamer Companion",
+  "scenes": [
+    "forest",
+    "town",
+    "cave"
+  ],
+  "theme": {
+    "accent_gold": "#ffcd00",
+    "accent_teal": "#0f766e",
+    "background_navy": "#0b1f3a"
+  },
+  "version": "1.3.2",
+  "voice_enabled": true,
+  "voice_rate": 0.9
+}

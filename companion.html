@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- Garland Blind Gamer Companion — v1.3.2 — single file, no external requests, works offline -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garland Blind Gamer Companion — Accessible Game Helper</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --navy:#0b1f3a; --teal:#0f766e; --teal2:#14b8a6; --gold:#ffcd00; --bg:#0b1f3a; --card:#12294d; --ink:#ffffff; --muted:#cfe0f2; }
+  body { font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--ink); margin: 0; padding: 0; font-size: 20px; line-height: 1.5; }
+  body.large-text { font-size: 23px; }
+  header { background: var(--navy); color: #fff; padding: 16px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border-bottom: 3px solid var(--gold); }
+  header h1 { font-size: 28px; margin: 0; }
+  .ver { background: var(--teal); color: #fff; padding: 2px 10px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+  main { max-width: 740px; margin: 0 auto; padding: 20px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .navbtn { background: #fff; color: var(--navy); border: 2px solid var(--gold); border-radius: 20px; padding: 10px 18px; font-size: 18px; font-weight: bold; cursor: pointer; }
+  .navbtn.active { background: var(--gold); color: #111; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  h2 { font-size: 24px; margin-top: 28px; }
+  p { max-width: 700px; }
+  .note { background: #12294d; border-left: 6px solid var(--gold); padding: 12px 16px; max-width: 700px; }
+  button { display: block; width: 100%; max-width: 700px; margin: 10px 0; padding: 18px; font-size: 20px; font-weight: bold; color: #111; background: var(--gold); border: none; border-radius: 12px; cursor: pointer; }
+  button.secondary { background: var(--teal2); color: #fff; }
+  button.navybtn { background: #fff; color: var(--navy); }
+  button:hover, button:focus { outline: 4px solid #fff; }
+  #output { background: #000; border: 3px solid var(--gold); border-radius: 12px; padding: 18px; max-width: 700px; min-height: 120px; font-size: 20px; }
+  #score { font-size: 22px; font-weight: bold; }
+  label { display: block; margin-top: 16px; font-size: 20px; }
+  input[type="text"] { width: 100%; max-width: 700px; padding: 16px; font-size: 20px; border-radius: 12px; border: 3px solid var(--gold); background: #fff; color: #111; }
+  .row { display: flex; gap: 10px; max-width: 700px; }
+  .row button { flex: 1; }
+  .card { background: var(--card); border: 1px solid #33507e; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .card h2 { margin-top: 0; }
+  .setting { margin: 12px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Garland Blind Gamer Companion</h1>
+  <span class="ver">v1.3.2</span>
+</header>
+<main>
+<p>An accessible game helper. Big buttons. Spoken out loud. Simple words.</p>
+<p class="note"><strong>Good to know.</strong> A spoken helper for games. No personal data is collected. Nothing is sent anywhere.</p>
+
+<h2>What I said</h2>
+<div id="output" aria-live="polite">Tap a button to start. I will speak and show the words here.</div>
+
+<nav aria-label="Screens">
+  <button type="button" class="navbtn active" data-screen="screen-describe" onclick="showScreen('screen-describe')">Describe</button>
+  <button type="button" class="navbtn" data-screen="screen-ask" onclick="showScreen('screen-ask')">Ask</button>
+  <button type="button" class="navbtn" data-screen="screen-game" onclick="showScreen('screen-game')">Sound game</button>
+  <button type="button" class="navbtn" data-screen="screen-settings" onclick="showScreen('screen-settings')">Settings</button>
+  <button type="button" class="navbtn" data-screen="screen-help" onclick="showScreen('screen-help')">Help &amp; Privacy</button>
+</nav>
+
+<section class="screen active" id="screen-describe">
+<h2>1. What is happening?</h2>
+<p>Tap a button. I will describe the scene in simple words, out loud.</p>
+<button type="button" onclick="speak('Hello. I am your game helper. Tap a button and I will tell you what is happening.')">Say hello</button>
+<button type="button" onclick="describeScene(0)">What is happening? — Scene 1, the forest</button>
+<button type="button" onclick="describeScene(1)">What is happening? — Scene 2, the town</button>
+<button type="button" onclick="describeScene(2)">What is happening? — Scene 3, the cave</button>
+<button type="button" onclick="describeScene(3)">What do I do next?</button>
+<button type="button" onclick="readMenu()">Read the menu</button>
+</section>
+
+<section class="screen" id="screen-ask">
+<h2>2. Ask me</h2>
+<label for="ask">Type a question, or tap a button below. No typing is needed — the buttons work on their own.</label>
+<input type="text" id="ask" placeholder="e.g. what is happening">
+<button type="button" class="secondary" onclick="askQuestion()">Ask</button>
+<div class="row">
+  <button type="button" onclick="askPreset('what is happening')">What is happening?</button>
+  <button type="button" onclick="askPreset('what do I do next')">What do I do next?</button>
+  <button type="button" onclick="askPreset('read the menu')">Read the menu</button>
+</div>
+</section>
+
+<section class="screen" id="screen-game">
+<h2>3. Sound guessing game</h2>
+<p>Listen to the sound. Guess: was it low, middle, or high? No pictures needed to play the sound game.</p>
+<p id="score">Score: 0 right, 0 played</p>
+<button type="button" class="secondary" onclick="playRound()">Play a sound</button>
+<div class="row">
+  <button type="button" onclick="guess('low')">Low sound</button>
+  <button type="button" onclick="guess('middle')">Middle sound</button>
+  <button type="button" onclick="guess('high')">High sound</button>
+</div>
+<button type="button" onclick="resetGame()">Start the game again</button>
+</section>
+
+<section class="screen" id="screen-settings">
+<div class="card">
+<h2>Settings</h2>
+<div class="setting"><button type="button" class="secondary" id="voiceBtn" onclick="toggleVoice(this)">Voice: ON — tap to turn off</button></div>
+<div class="setting"><button type="button" id="textSizeBtn" onclick="toggleTextSize()">Text size: Normal</button></div>
+<div class="setting"><button type="button" onclick="resetGame()">Start the game again</button></div>
+<p id="offlineStatus">Offline mode: on — everything works without internet.</p>
+</div>
+</section>
+
+<section class="screen" id="screen-help">
+<div class="card">
+<h2>Help</h2>
+<p><strong>Describe:</strong> tap a scene button to hear what is happening. <strong>Ask:</strong> type a question or tap a preset. <strong>Sound game:</strong> tap Play a sound, listen, then guess low, middle or high.</p>
+<p><strong>Voice:</strong> turn it on or off in Settings. If your device has no voice, the words are always shown on screen too.</p>
+</div>
+<div class="card">
+<h2>Privacy</h2>
+<p>No account, no tracking, no personal data collected. Sounds are made on your own device. Voice uses your device's own built-in speech. Works offline. Full details in README.md and PRIVACY.md.</p>
+</div>
+</section>
+</main>
+
+<script>
+var voiceOn = true;
+var scoreRight = 0;
+var scorePlayed = 0;
+var currentSound = null;
+var largeText = false;
+
+var scenes = [
+  "Scene 1, the forest. You are in a quiet forest. Birds are singing. A path goes ahead of you. There is a small house on your left.",
+  "Scene 2, the town. You are in a friendly town. People are talking. A shop is in front of you. The road turns right.",
+  "Scene 3, the cave. You are in a dark cave. Water is dripping. It is cold. A light is ahead of you. Go slowly.",
+  "What to do next. First, listen. Then walk forward, slowly. If you hear a sound on your left, turn left. You are doing well. Take your time."
+];
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("active", s.id === id); });
+  document.querySelectorAll(".navbtn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-screen") === id); });
+}
+function updateOffline() {
+  var el = document.getElementById("offlineStatus");
+  if (el) el.textContent = navigator.onLine ? "Online — but this app works fully offline too." : "Offline mode: on — everything works without internet.";
+}
+window.addEventListener("online", updateOffline);
+window.addEventListener("offline", updateOffline);
+function toggleTextSize() {
+  largeText = !largeText;
+  document.body.classList.toggle("large-text", largeText);
+  document.getElementById("textSizeBtn").textContent = "Text size: " + (largeText ? "Large" : "Normal");
+  speak(largeText ? "Text is now larger." : "Text is now normal size.");
+}
+
+function speak(text) {
+  document.getElementById('output').textContent = text;
+  if (voiceOn && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function toggleVoice(btn) {
+  voiceOn = !voiceOn;
+  var b = btn || document.getElementById('voiceBtn');
+  b.textContent = voiceOn ? "Voice: ON — tap to turn off" : "Voice: OFF — tap to turn on";
+  if (!voiceOn && 'speechSynthesis' in window) { window.speechSynthesis.cancel(); }
+  if (voiceOn) { speak("Voice is on. I will read things out loud."); }
+  else { document.getElementById('output').textContent = "Voice is off. Words are shown on screen only."; }
+}
+
+function describeScene(i) { speak(scenes[i]); }
+
+function readMenu() {
+  speak("Menu. One: Start game. Two: How to play. Three: Sound on or off. Four: Quit. Say or tap a number.");
+}
+
+function askPreset(q) { document.getElementById('ask').value = q; askQuestion(); }
+
+function askQuestion() {
+  var q = (document.getElementById('ask').value || "").toLowerCase();
+  if (q.indexOf("happening") !== -1) { speak(scenes[0]); }
+  else if (q.indexOf("next") !== -1 || q.indexOf("do i do") !== -1) { speak(scenes[3]); }
+  else if (q.indexOf("menu") !== -1) { readMenu(); }
+  else if (q.indexOf("help") !== -1) { speak("I can help. Tap a button, or ask: what is happening, what do I do next, or read the menu."); }
+  else if (q.indexOf("hello") !== -1 || q.indexOf("hi") !== -1) { speak("Hello. Glad you are here. Tap a button and we will play together."); }
+  else if (q === "") { speak("Please tap a button, or type a question."); }
+  else { speak("I did not understand that. Please try: what is happening, what do I do next, or read the menu."); }
+}
+
+function playTone(freq) {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var o = ctx.createOscillator();
+    var g = ctx.createGain();
+    o.frequency.value = freq;
+    o.type = "sine";
+    g.gain.value = 0.2;
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.8);
+  } catch (e) {
+    speak("Sound did not play on this device. Please try again.");
+  }
+}
+
+function playRound() {
+  var choices = ["low", "middle", "high"];
+  currentSound = choices[Math.floor(Math.random() * 3)];
+  var freq = currentSound === "low" ? 150 : currentSound === "middle" ? 350 : 700;
+  playTone(freq);
+  speak("Listen. What was that sound? Low, middle, or high? Tap your answer.");
+}
+
+function guess(g) {
+  if (!currentSound) { speak("First, tap Play a sound."); return; }
+  scorePlayed++;
+  if (g === currentSound) {
+    scoreRight++;
+    speak("Yes! That was a " + currentSound + " sound. Well done!");
+  } else {
+    speak("Not quite. That was a " + currentSound + " sound. Try again. You are doing well.");
+  }
+  currentSound = null;
+  document.getElementById('score').textContent = "Score: " + scoreRight + " right, " + scorePlayed + " played";
+}
+
+function resetGame() {
+  scoreRight = 0; scorePlayed = 0; currentSound = null;
+  document.getElementById('score').textContent = "Score: 0 right, 0 played";
+  speak("Game started again. Tap Play a sound.");
+}
+
+updateOffline();
+// Voice commands: if the browser supports speech recognition, use it.
+// If not, the big buttons do the same job — no voice input is needed.
+if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+  var note = document.createElement('p');
+  note.textContent = "Voice commands: this browser can listen. Tap the buttons to use it — voice input is a bonus, not required.";
+  document.body.appendChild(note);
+}
+</script>
+</body>
+</html>
