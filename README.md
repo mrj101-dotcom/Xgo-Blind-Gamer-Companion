@@ -1,6 +1,6 @@
-# Garland Blind Gamer Companion — Accessible Game Helper
+# Xgo Blind Gamer Companion — Accessible Game Helper
 
-**By Joel Garland — Garland AI**
+**By Joel Garland — Xgo AI**
 **Price: US$19 one-off. Demo / educational only.**
 
 ## What it is
@@ -122,7 +122,7 @@ Gemini is Google's multimodal AI — Gemini 3.8 Flash by default (text/image/aud
 
 No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
 
-**Honest limits:** Garland does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
+**Honest limits:** Xgo does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
 
 ## Future-proofing (v1.3.0 — Dec 2026)
 
